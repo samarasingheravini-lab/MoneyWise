@@ -1,0 +1,411 @@
+:root{
+    --bg: #FBFADA; /* cream */
+    --text: #1F2933; /* dark charcoal */
+    --primary: #12372A; /* deep green */
+    --primary-2: #436850; /* medium green */
+    --accent: #ADBC9F; /* light green */
+    --card: #FFFFFF;
+    --muted: #6b8b80;
+}
+
+/* General Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* Global typography and layout */
+html{font-size:16px}
+main{max-width:1100px;margin:0 auto;padding:0 6%}
+
+h1,h2,h3{color:var(--primary);margin:0 0 12px 0}
+h2{font-size:clamp(20px,2.8vw,32px);font-weight:700}
+h3{font-size:clamp(16px,2vw,20px);font-weight:700}
+
+p,li{font-size:16px;color:var(--text);margin-bottom:0.9rem}
+ul{padding-left:1.15rem;margin-bottom:1rem}
+
+a{color:var(--primary-2);text-decoration:none}
+a:hover,a:focus{color:var(--primary);text-decoration:underline}
+
+/* Card text defaults */
+.feature-card p,.tool-card p,.contact-box p{color:var(--muted)}
+
+/* Consistent section spacing */
+section{padding:40px 0}
+
+/* Navigation Bar */
+/* Navigation Bar */
+
+header{
+    background-color: var(--primary);
+    padding: 12px 6%;
+    position: sticky;
+    top: 0;
+    z-index: 80;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.brand{ color: white; text-decoration:none; display:flex; align-items:center; gap:10px}
+.brand-icon{display:block; width:44px; height:44px; padding:4px; background:var(--card); border-radius:8px; object-fit:contain}
+.brand-text{font-weight:700; color:white}
+
+.nav-list{display:flex; gap:22px; list-style:none}
+.nav-list li a{color:white; text-decoration:none; font-weight:600; padding:6px 8px; border-radius:6px}
+.nav-list li a:hover{background:var(--primary-2)}
+.nav-list li a.active{background:var(--accent); color:var(--text)}
+
+.nav-list li a:focus{outline:3px solid rgba(173,188,159,0.25)}
+
+/* Mobile navigation toggle */
+.nav-toggle{display:none;background:transparent;border:0;color:white;width:44px;height:44px;border-radius:8px;align-items:center;justify-content:center}
+.nav-toggle .hamburger{display:block;width:22px;height:2px;background:#fff;position:relative}
+.nav-toggle .hamburger::before,.nav-toggle .hamburger::after{content:"";position:absolute;left:0;right:0;height:2px;background:#fff}
+.nav-toggle .hamburger::before{top:-7px}
+.nav-toggle .hamburger::after{top:7px}
+
+/* Mobile menu panel */
+.nav-panel{display:none;position:absolute;left:0;right:0;top:100%;background:var(--primary);padding:12px 6%;box-shadow:0 10px 30px rgba(0,0,0,0.12)}
+.nav-panel.open{display:block}
+.nav-panel .nav-list{flex-direction:column;gap:12px}
+
+@media (max-width:900px){
+    .nav-toggle{display:flex}
+    .nav-list{display:none}
+    .nav-list.open{display:flex}
+}
+
+/* Skip link (visible on keyboard focus) */
+.skip-link{position:absolute;left:8px;top:8px;background:#fff;color:var(--primary);padding:8px 12px;border-radius:6px;z-index:1000;transform:translateY(-120%);transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0);outline:3px solid rgba(67,104,80,0.18)}
+
+/* Focus-visible for interactive elements */
+:where(a,button,input,textarea){outline: none}
+:where(a,button,input,textarea):focus-visible{outline:3px solid rgba(18,55,42,0.18);outline-offset:2px}
+
+/* Ensure links are not identified by color alone */
+a{color:var(--primary-2)}
+a:focus-visible,a:hover{text-decoration:underline}
+
+/* Hero Section */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 48px 6%;
+}
+
+.hero-text {
+    width: 60%;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5.5vw, 64px);
+    color: var(--primary);
+    line-height: 1.02;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+    font-weight: 800;
+    text-shadow: 0 3px 10px rgba(18,55,42,0.06);
+}
+.hero h1::after{
+    content: "";
+    display:block;
+    width:72px;
+    height:6px;
+    background:var(--accent);
+    border-radius:6px;
+    margin-top:14px;
+}
+
+.hero h2 {
+    font-size: 40px;
+    margin-bottom: 14px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 18px;
+    color: var(--muted);
+}
+
+/* IMAGE SPACE */
+
+.hero-image-container{
+    flex: 0 0 30%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero-image{
+    width:20vw;
+    max-width:300px;
+    height:auto;
+    object-fit:contain;
+}
+
+/* Keep existing image-container for non-hero images */
+.image-space {
+    width: 36%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.image-space .image-container{width:100%;max-width:360px}
+.image-container{overflow:hidden;border-radius:14px;box-shadow:0 8px 30px rgba(11,107,69,0.12);background:var(--card)}
+.image-container img{display:block;width:100%;height:100%;object-fit:cover}
+.image-space .image-container{aspect-ratio:16/10;}
+
+.logo {
+    height: 44px;
+    width: 44px;
+    object-fit: contain;
+    margin-right: 10px;
+    border-radius: 8px;
+    background: white;
+    padding: 4px;
+}
+
+/* Button */
+
+.button {
+    display: inline-block;
+    background-color: var(--primary);
+    color: white;
+    padding: 10px 22px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.button.primary{background:var(--primary);color:white;border:0}
+.button.secondary{background:transparent;color:white;border:2px solid rgba(255,255,255,0.14)}
+.button.secondary:hover{background:rgba(255,255,255,0.04)}
+
+/* Features */
+
+.features {
+    padding: 46px 6%;
+    text-align: center;
+    background-color: var(--card);
+}
+
+.features h2 {
+    margin-bottom: 35px;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    width: 240px;
+    padding: 22px;
+    background-color: #EAF8F0;
+    border-radius: 12px;
+    text-align: left;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-height:220px;
+}
+
+.feature-card .icon {
+    font-size: 34px;
+    display: inline-block;
+    width: 48px;
+    height: 48px;
+    text-align: center;
+    line-height: 48px;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.principle-number{display:inline-block;background:var(--primary);color:white;width:36px;height:36px;border-radius:8px;text-align:center;line-height:36px;font-weight:700;margin-right:10px}
+
+.feature-container .feature-card{align-items:flex-start}
+
+.icon svg{width:48px;height:48px;stroke:var(--primary-2);fill:none}
+.icon svg .fill{fill:var(--accent);stroke:none}
+
+.feature-card h3{display:inline-block; vertical-align:middle}
+
+.feature-card p{color:var(--muted); margin-top:10px}
+
+.card-footer{margin-top:14px}
+.button.small{padding:8px 14px;font-size:14px;border-radius:8px}
+.feature-card .button.small{background:var(--primary-2);color:white}
+
+/* Money Section */
+
+.money-section {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 60px 6%;
+}
+
+.money-section > div {
+    flex: 1;
+}
+
+/* About Page */
+
+.about {
+    padding: 60px 10%;
+    text-align: center;
+}
+
+.about h2 {
+    margin: 25px 0 15px;
+}
+
+.about p {
+    max-width: 800px;
+    margin: 10px auto;
+}
+
+/* Large Image */
+
+.large-image {
+    margin: 30px auto;
+    max-width: 760px;
+}
+
+.large-image{max-width:540px;margin:30px auto}
+.large-image .image-container{aspect-ratio:16/9}
+.large-image img{width:100%;height:100%;object-fit:cover;border-radius:12px;box-shadow:0 6px 24px rgba(11,107,69,0.08)}
+
+/* Tools Page */
+
+.tools {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.tool-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.tool-card {
+    width: 300px;
+    padding: 22px;
+    background-color: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(11,107,69,0.06);
+}
+
+.tool-card h3 {
+    margin-bottom: 10px;
+}
+
+/* Contact Page */
+
+.contact {
+    padding: 60px 10%;
+    text-align: center;
+}
+
+.contact-box{
+    background:var(--card);
+    padding:18px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(11,107,69,0.06);
+    text-align:left;
+}
+
+.contact-box .contact-image{width:120px;max-width:40%;height:auto;display:block;margin:6px 0 12px;border-radius:8px}
+
+@media (max-width:600px){
+    .contact-box .contact-image{width:40%;max-width:180px;margin:8px auto}
+}
+
+form {
+    max-width: 600px;
+    margin: 24px auto;
+    text-align: left;
+}
+
+form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #d7e9e0;
+    border-radius: 8px;
+}
+
+form button {
+    margin-top: 20px;
+    padding: 10px 18px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Footer */
+
+footer {
+    background-color: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+
+    .nav-list{flex-direction:column; gap:12px}
+    nav {flex-direction:column; gap:12px; align-items:flex-start}
+    .hero {flex-direction:column; text-align:center}
+    .hero-text{width:100%}
+    .hero-image-container{width:100%;margin-top:18px}
+    .hero-image{width:40vw;max-width:400px}
+    .money-section{flex-direction:column}
+    .feature-card,.tool-card{width:92%}
+}
+
+@media (max-width:420px){
+    .hero h1{font-size:28px}
+    .logo{height:38px;width:38px}
+    nav h1{font-size:18px}
+}
+
+@media (max-width:600px){
+    .hero{flex-direction:column;text-align:center}
+    .hero-image-container{width:100%;margin-top:18px}
+    .hero-image{width:65%;max-width:280px}
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - MoneyWise</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="Images/logo.svg" type="image/svg+xml">
+
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav role="navigation" aria-label="Main navigation">
+            <a href="index.html" class="brand" aria-label="MoneyWise home"><img src="Images/logo.svg" class="brand-icon" alt="MoneyWise logo"><span class="brand-text">MoneyWise</span></a>
+
+            <button class="nav-toggle" aria-controls="nav-panel" aria-expanded="false" aria-label="Open menu"><span class="hamburger" aria-hidden="true"></span></button>
+
+            <ul class="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="tools.html">Tools</a></li>
+                <li><a href="index.html#resources">Resources</a></li>
+                <li><a class="active" aria-current="page" href="contact.html">Contact</a></li>
+            </ul>
+
+            <div id="nav-panel" class="nav-panel" aria-hidden="true">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="tools.html">Tools</a></li>
+                    <li><a href="index.html#resources">Resources</a></li>
+                    <li><a class="active" aria-current="page" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+
+    <!-- Contact Section -->
+    <section class="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>
+            Have a question, suggestion or idea for MoneyWise? We'd love to hear from you.
+        </p>
+
+        <div style="max-width:900px;margin:12px auto;display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+            <div style="flex:1;min-width:260px">
+                <div class="contact-box">
+                    <h3>Contact Details</h3>
+                    <img src="Images/money.jpg" alt="Money tree illustration" class="contact-image">
+                    <p style="color:var(--muted)">Email: <a href="mailto:moneywise@example.com">moneywise@example.com</a></p>
+                    <p style="color:var(--muted)">Suggestions: Use the form or email us with ideas.</p>
+                    <p style="color:var(--muted)">Questions: Ask about our learning resources and tools.</p>
+                </div>
+            </div>
+
+            <div style="flex:1;min-width:320px">
+                <form>
+                    <label for="name">Name</label>
+                    <input required type="text" id="name" name="Name" placeholder="Enter your name">
+
+                    <label for="email">Email</label>
+                    <input required type="email" id="email" name="Email" placeholder="Enter your email">
+
+                    <label for="subject">Subject</label>
+                    <input required type="text" id="subject" name="Subject" placeholder="Subject">
+
+                    <label for="message">Message</label>
+                    <textarea required id="message" name="Message" rows="5" placeholder="Write your message"></textarea>
+
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <section style="max-width:900px;margin:20px auto;padding:10px">
+            <h3>Frequently Asked Questions</h3>
+            <div>
+                <strong>Who is MoneyWise for?</strong>
+                <p>MoneyWise is mainly designed for teenagers, university students and young adults who want to learn basic financial skills.</p>
+            </div>
+            <div>
+                <strong>Is MoneyWise free?</strong>
+                <p>MoneyWise is designed as a free educational website.</p>
+            </div>
+            <div>
+                <strong>Does MoneyWise provide professional financial advice?</strong>
+                <p>MoneyWise provides general financial education. It is not a replacement for professional financial advice.</p>
+            </div>
+        </section>
+
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 MoneyWise | Learn. Save. Grow.</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
